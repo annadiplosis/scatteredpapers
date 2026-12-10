@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Scattered Papers oracle deck</title>
+<style>
+* { box-sizing: border-box; }
+body {
+margin: 0;
+padding: 1rem;
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+background: transparent;
+color: #222;
+}
+.spod-wrap {
+max-width: 960px;
+margin: 0 auto;
+}
+.spod-controls {
+display: flex;
+justify-content: center;
+gap: 0.75rem;
+flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+}
+.spod-btn {
+padding: 0.75rem 1.4rem;
+font-size: 0.95rem;
+font-weight: 600;
+cursor: pointer;
+border-radius: 6px;
+border: 1px solid #222;
+background: #222;
+color: #fff;
+transition: opacity 0.2s ease;
+}
+.spod-btn:hover { opacity: 0.85; }
+.spod-btn--secondary {
+background: transparent;
+color: #222;
+}
+.spod-hint {
+text-align: center;
+font-size: 0.9rem;
+opacity: 0.75;
+margin: 0 0 1.75rem;
+}
+.spod-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 1.25rem;
+}
+@media (max-width: 720px) {
+.spod-grid { grid-template-columns: 1fr; }
+}
+.spod-card {
+border: 1px solid rgba(0, 0, 0, 0.14);
+border-radius: 10px;
+padding: 1.25rem;
+background: #fafafa;
+display: flex;
+flex-direction: column;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.spod-card--facedown { cursor: pointer; }
+.spod-card--facedown:hover {
+transform: translateY(-4px);
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+.spod-img {
+width: 100%;
+height: auto;
+border-radius: 6px;
+display: block;
+object-fit: cover;
+}
+.spod-card--revealed .spod-img { margin-bottom: 1rem; }
+.spod-back-fallback {
+width: 100%;
+aspect-ratio: 9 / 16;
+border-radius: 6px;
+background: linear-gradient(135deg, #1c1c1c 0%, #333333 100%);
+border: 2px solid #222;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+color: #fff;
+gap: 0.5rem;
+}
+.spod-back-symbol { font-size: 1.6rem; letter-spacing: 0.2em; }
+.spod-back-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; }
+.spod-title { margin: 0 0 0.5rem; font-size: 1.15rem; }
+.spod-desc { margin: 0; font-size: 0.95rem; line-height: 1.75; white-space: pre-line; }
+.spod-header {
+text-align: center;
+margin: 0 auto 1.5rem;
+}
+.spod-logo {
+max-width: 400px;
+width: 85%;
+height: auto;
+display: inline-block;
+}
+</style>
+</head>
+<body>
+<div id="oracle-36-app" class="spod-wrap">
+<header class="spod-header">
+<img
+src="https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/logo_negre-1.png"
+alt="The Scattered Papers Oracle Deck"
+class="spod-logo"
+/>
+</header>
+<div class="spod-controls">
+<button type="button" id="spod-reveal-all" class="spod-btn">Reveal All Cards</button>
+<button type="button" id="spod-reset" class="spod-btn spod-btn--secondary">Shuffle &amp; Reset</button>
+</div>
+<p class="spod-hint">Click each card individually to reveal your spread, or reveal all three at once.</p>
+<div id="spod-grid" class="spod-grid" aria-live="polite"></div>
+</div>
+<p>
+<p style="text-align: center; font-style: italic; font-size: 0.92rem; line-height: 1.6; opacity: 0.8; max-width: 680px; margin: 3rem auto 0;">
+      Please keep in mind at all times that any card can mean whatever you feel it means in the context of your reading. The accompanying concepts and quotes are meant as suggestions; follow them if they’re useful and listen to your instincts if they aren’t.
+</p>
+<p style="text-align: center; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; margin: 3rem auto 0; color: #222;">
+DOWNLOAD YOUR OWN SCATTERED PAPERS DECK: 
+<a href="https://annadiplosis.gumroad.com/l/scatteredpapers" target="_blank" rel="noopener noreferrer" style="color: #222; text-decoration: underline;">Gumroad</a> / 
+<a href="https://ko-fi.com/s/0b6650395a" target="_blank" rel="noopener noreferrer" style="color: #222; text-decoration: underline;">Ko-fi</a>
+</p>
+<footer style="margin: 2.5rem auto 1rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.15rem;">
+<span style="font-size: 1.1rem; line-height: 1; color: #222;">&copy;</span>
+<a href="https://linktr.ee/annadiplosis" target="_blank" rel="noopener noreferrer" aria-label="annadiplosis Linktree" style="display: inline-flex; align-items: center; transition: opacity 0.2s ease;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
+<img
+src="https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/anna_neg.png"
+alt="annadiplosis"
+style="height: 60px; width: auto; display: block;"
+/>
+</a>
+</footer>
+
+<script>
+(function () {
+
+const cardBackImage = "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/00-revers.png";
+
+const positions = [
+"Card 1",
+"Card 2",
+"Card 3"
+];
+
+const deck = [
+{ title: "1 FISH", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/01-fish.png", description: "<em>At long last, we’ve caught it! What do we do with it now?</em>\n\nTriumph\nWhimsy\nA divine presence\nThe start of a tiff" },
+{ title: "2 FLIES", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/02-flies.png", description: "<em>Mother Nature must be wise\nTo provide us mutant flies.</em>\n\nDuality\n(Apparent) insignificance\nA grating presence\nUnexpected intruders" },
+{ title: "3 NOTEBOOKS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/03-notebooks.png", description: "<em>Is the archivist to be trusted when they're the one being archived?</em>\n\nPermanence\nMind and spirit\nHumanities\nUnreliable narration" },
+{ title: "4 LAMPS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/04-lamps.png", description: "<em>Some people only become nyctophobes as adults.</em>\n\nFocus\nSilent support\nWarmth\nFragility" },
+{ title: "5 TOMATOES", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/05-tomatoes.png", description: "<em>You say tomaytoes are vegetables, I say tomahtoes are fruit. Let’s not talk about this ever again.</em>\n\nRoots\nTradition\nAmbiguity\nPublic scorn" },
+{ title: "6 DAGGERS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/06-daggers.png", description: "<em>They’re given to you as a present and locked inside a gilded chest. Now you can harm anyone.</em>\n\nPrecision\nElegance\nTreason\nViolence" },
+{ title: "7 GLOVES", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/07-gloves.png", description: "<em>Something’s missing.</em>\n\nIncompletion\nA challenge\nObfuscation\nProtection" },
+{ title: "8 COFFEE POTS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/08-coffee-pots.png", description: "<em>We went from our morning cup of coffee, to two, to another one after lunch, to five cups a day. Now we just take caffeine pills.</em>\n\nRoutine\nStress\nAddiction\nHating what one once loved" },
+{ title: "9 APPARATUSES", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/09-apparatuses.png", description: "<em>You’ll have to try them all to find out what they do.</em>\n\nTechnology\nLight and Sound\nHoarding\nConfusion" },
+{ title: "10 PATTERNS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/10-patterns.png", description: "<em>You keep telling me they’re there.</em>\n\nRepetition\nOrdered chaos\nOverthinking\nParanoia" },
+{ title: "11 BIRDS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/11-birds.png", description: "<em>And did we bring enough worms for everyone?</em>\n\nDiversity\nFreedom\nFriendship\nResourcefulness" },
+{ title: "12 CLOCKS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/12-clocks.png", description: "<em>Life is measured in twelves, and now you've got twelve of them. Use them wisely.</em>\n\nCycles\nPerfection\nDiffering perceptions\nConvenient constructs" },
+{ title: "SUPERSTITION", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/13-superstition.png", description: "<em>Just throw salt over your shoulder, I’m sure it will be fine.</em>\n\nMyth\nDestiny\nA curse\nImpractical beliefs" },
+{ title: "MUSIC", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/14-music.png", description: "<em>We hear it play at night and it moves us to tears. We just don’t know where it comes from.</em>\n\nMathematics\nEmotion\nIntuition\nThe present" },
+{ title: "SHRINKING", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/15-shrinking_v2.png", description: "<em>I can’t believe this would happen to you of all people.</em>\n\nShame\nSelf-consciousness\nPhysical changes\nUnexpected consequences" },
+{ title: "UNWILLING RESURRECTION", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/16-unwilling-resurrection.png", description: "<em>Someone, or something, loves you too much.</em>\n\nRot\nToxic relationships\nSecond chances\nBreaking of rules" },
+{ title: "BLOOD AND GLASS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/17-blood-and-glass.png", description: "<em>What it all comes down to in the end.</em>\n\nScience\nExperimentation\nUnethical practices\nUseless effort" },
+{ title: "THE ANATOMY MODEL", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/18-the-anatomy-model.png", description: "<em>I can’t just have seen it blink, can I?</em>\n\nRationality\nCriticism\nSubmission\nSelf-knowledge" },
+{ title: "THE FEAST", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/19-the-feast.png", description: "<em>There’s a reason we have the word Pantagruelian.</em>\n\nCommunity\nPleasure\nIndulgence\nExcess" },
+{ title: "THE DOLLHOUSE", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/20-the-dollhouse.png", description: "<em>The owner neglects them, but the house and its inhabitants keep on managing somehow.</em>\n\nChildhood\nImagination\nIrrational fears\nLack of free will" },
+{ title: "THE DOOR", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/21-the-door.png", description: "<em>Be careful. None that come in come out the same.</em>\n\nOpportunity\nA crossroads\nDisappearance\nThe future" },
+{ title: "THE MESSAGE", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/22-the-message.png", description: "<em>While you were out.</em>\n\nCommunication\nA calling\nSecrets, revealed\nMisunderstandings" },
+{ title: "THE SPIRAL", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/23-the-spiral.png", description: "<em>Oh, have you fallen? Again?</em>\n\nObsession\nComplexity\nIncreasing misfortune\nNausea" },
+{ title: "THE HAUNTED GARDEN", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/24-the-haunted-garden.png", description: "<em>You will see the shadow, but only once.</em>\n\nAwe\nSecrecy\nGhosts\nThe past" },
+{ title: "THE STRANGER IN THE WOODS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/25-the-stranger-in-the-woods.png", description: "<em>Did you find them on purpose? They didn’t want to be found.</em>\n\nIsolation\nAnonimity\nLosing touch\nAn eerie presence" },
+{ title: "THE MAGICIAN'S ASSISTANT", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/26-the-magicians-assistant.png", description: "<em>It’s not entirely clear who’s assisting who.</em>\n\nCollaboration\nForbidden wisdom\nUndercover genius\nHiding in plain sight" },
+{ title: "THE BIGGEST DOG IN TOWN", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/27-the-biggest-dog-in-town.png", description: "<em>Maybe it’s the owner who’s a tad too small.</em>\n\nStatus\nPoise\nBig fish in a small pond\nA guardian" },
+{ title: "THE ASTRONAUTS", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/28-the-astronauts.png", description: "<em>I thought there was supposed to be only one of them.</em>\n\nConspiracy\nDuplicity\nUnclear intentions\nWeightlessness" },
+{ title: "THE PASSENGER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/29-the-passenger.png", description: "<em>They say this train takes you to the void. There’s only one way to find out.</em>\n\nStatic motion\nForced inactivity\nA chance for reflection\nAvoidance of responsibility" },
+{ title: "THE DANCER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/30-the-dancer.png", description: "<em>They can’t stop until the summoning is complete. Of what, we don’t know.</em>\n\nPhysical ability\nTechnique\nRituals\nLetting go" },
+{ title: "THE SEEKER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/31-the-seeker.png", description: "<em>Questions are more important than answers.</em>\n\nEnigmas\nFutile endeavors\nAn endless quest\nPerseverance" },
+{ title: "THE WATCHER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/32-the-watcher.png", description: "<em>Seeing it all isn’t exactly the problem. It’s not being able to unsee.</em>\n\nDominance\nStagnation\nKnowing too much\nAppreciation" },
+{ title: "THE CEPHALOPHORE", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/33-the-cephalophore.png", description: "<em>It’s re-attachable, you know. They just take it off when the time is right.</em>\n\nMartyrdom\nVictimhood\nLearned helplessness\nLosing oneself" },
+{ title: "THE COWARD", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/34-the-coward.png", description: "<em>The Coward shivers only because they know what the future holds.</em>\n\nAnxiety\nCaution\nMissed opportunities\nClairvoyance" },
+{ title: "THE MAD KING", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/35-the-mad-king.png", description: "<em>We have been assured the monarch is saner than ever and in fit condition to once again rule our land.</em>\n\nChaotic leadership\nUnearned authority\nPrivilege\nPatriarchy" },
+{ title: "THE MAKER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/36-the-maker.png", description: "<em>Let’s turn things around.</em>\n\nArt\nIntellect\nMastery\nA change in perspective" }
+];
+const grid = document.getElementById("spod-grid");
+const revealAllBtn = document.getElementById("spod-reveal-all");
+const resetBtn = document.getElementById("spod-reset");
+let drawnCards = new Array();
+let revealedState = new Array(false, false, false);
+function drawUniqueThree(cards) {
+const copy = cards.slice();
+for (let i = copy.length - 1; i > 0; i--) {
+const j = Math.floor(Math.random() * (i + 1));
+const temp = copy[i];
+copy[i] = copy[j];
+copy[j] = temp;
+}
+return copy.slice(0, 3);
+}
+function startNewSpread() {
+      drawnCards = drawUniqueThree(deck);
+      revealedState = new Array(false, false, false);
+      drawnCards.forEach(function (card) {
+        if (card.image) {
+          const preloadImg = new Image();
+          preloadImg.src = card.image;
+        }
+      });
+
+      renderBoard();
+    }
+function revealSingleCard(index) {
+if (revealedState[index]) return;
+revealedState[index] = true;
+renderBoard();
+}
+function revealAllCards() {
+revealedState = new Array(true, true, true);
+renderBoard();
+}
+function createFallbackBack() {
+const fallback = document.createElement("div");
+fallback.className = "spod-back-fallback";
+fallback.innerHTML = '✦ ✧ ✦Click to Reveal';
+return fallback;
+}
+function renderBoard() {
+grid.innerHTML = "";
+drawnCards.forEach(function (card, index) {
+const isRevealed = revealedState[index];
+const article = document.createElement("article");
+article.className = "spod-card " + (isRevealed ? "spod-card--revealed" : "spod-card--facedown");
+if (!isRevealed) {
+article.setAttribute("role", "button");
+article.setAttribute("tabindex", "0");
+article.addEventListener("click", function () { revealSingleCard(index); });
+article.addEventListener("keydown", function (e) {
+if (e.key === "Enter" || e.key === " ") {
+e.preventDefault();
+revealSingleCard(index);
+}
+});
+if (cardBackImage) {
+const backImg = document.createElement("img");
+backImg.className = "spod-img";
+backImg.src = cardBackImage;
+backImg.alt = "Face-down oracle card";
+backImg.onerror = function () { backImg.replaceWith(createFallbackBack()); };
+article.appendChild(backImg);
+} else {
+article.appendChild(createFallbackBack());
+}
+} else {
+if (card.image) {
+const img = document.createElement("img");
+img.className = "spod-img";
+img.src = card.image;
+img.alt = card.title;
+article.appendChild(img);
+}
+const title = document.createElement("h3");
+title.className = "spod-title";
+title.textContent = card.title;
+article.appendChild(title);
+const desc = document.createElement("p");
+desc.className = "spod-desc";
+desc.innerHTML = card.description;
+article.appendChild(desc);
+}
+grid.appendChild(article);
+});
+
+revealAllBtn.disabled = revealedState.every(Boolean);
+revealAllBtn.style.opacity = revealAllBtn.disabled ? "0.45" : "1";
+}
+
+revealAllBtn.addEventListener("click", revealAllCards);
+resetBtn.addEventListener("click", startNewSpread);
+startNewSpread();
+})();
+</script>
+</body>
+</html>
