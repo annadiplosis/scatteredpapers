@@ -9,7 +9,7 @@
 body {
 margin: 0;
 padding: 1rem;
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+font-family: "Times New Roman";
 background: transparent;
 color: #222;
 }
@@ -64,8 +64,8 @@ display: flex;
 flex-direction: column;
 transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.spod-card--facedown { cursor: pointer; }
-.spod-card--facedown:hover {
+.spod-card-facedown { cursor: pointer; }
+.spod-card-facedown:hover {
 transform: translateY(-4px);
 box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
@@ -76,7 +76,7 @@ border-radius: 6px;
 display: block;
 object-fit: cover;
 }
-.spod-card--revealed .spod-img { margin-bottom: 1rem; }
+.spod-card-revealed .spod-img { margin-bottom: 1rem; }
 .spod-back-fallback {
 width: 100%;
 aspect-ratio: 9 / 16;
@@ -107,7 +107,7 @@ display: inline-block;
 </style>
 </head>
 <body>
-<div id="oracle-36-app" class="spod-wrap">
+<div id="spod-app" class="spod-wrap">
 <header class="spod-header">
 <img
 src="https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/logo_negre-1.png"
@@ -124,7 +124,7 @@ class="spod-logo"
 </div>
 <p>
 <p style="text-align: center; font-style: italic; font-size: 0.92rem; line-height: 1.6; opacity: 0.8; max-width: 680px; margin: 3rem auto 0;">
-      Please keep in mind at all times that any card can mean whatever you feel it means in the context of your reading. The accompanying concepts and quotes are meant as suggestions; follow them if they’re useful and listen to your instincts if they aren’t.
+      Please keep in mind that any card can mean whatever you feel it means in the context of your reading. The accompanying concepts and quotes are meant as suggestions; follow them if they’re useful and listen to your instincts if they aren’t.
 </p>
 <p style="text-align: center; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; margin: 3rem auto 0; color: #222;">
 DOWNLOAD YOUR OWN SCATTERED PAPERS DECK: 
@@ -230,7 +230,7 @@ renderBoard();
 function createFallbackBack() {
 const fallback = document.createElement("div");
 fallback.className = "spod-back-fallback";
-fallback.innerHTML = '✦ ✧ ✦Click to Reveal';
+fallback.innerHTML = 'Click to reveal';
 return fallback;
 }
 function renderBoard() {
@@ -238,7 +238,7 @@ grid.innerHTML = "";
 drawnCards.forEach(function (card, index) {
 const isRevealed = revealedState[index];
 const article = document.createElement("article");
-article.className = "spod-card " + (isRevealed ? "spod-card--revealed" : "spod-card--facedown");
+article.className = "spod-card " + (isRevealed ? "spod-card-revealed" : "spod-card-facedown");
 if (!isRevealed) {
 article.setAttribute("role", "button");
 article.setAttribute("tabindex", "0");
