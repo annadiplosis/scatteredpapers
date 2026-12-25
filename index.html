@@ -30,7 +30,6 @@ padding: 0.75rem 1.4rem;
 font-family: "Times New Roman";
 font-size: 1rem;
 font-weight: 600;
-cursor: pointer;
 border-radius: 6px;
 border: 1px solid #222;
 background: #222;
@@ -42,7 +41,7 @@ transition: opacity 0.2s ease;
 background: transparent;
 color: #222;
 }
-.spod-hint {
+.spod-instruct {
 text-align: center;
 font-size: 1rem;
 opacity: 0.75;
@@ -65,8 +64,8 @@ display: flex;
 flex-direction: column;
 transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.spod-card-facedown { cursor: pointer; }
-.spod-card-facedown:hover {
+.spod-card-reverse { cursor: pointer; }
+.spod-card-reverse:hover {
 transform: translateY(-4px);
 box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 }
@@ -120,7 +119,7 @@ class="spod-logo"
 <button type="button" id="spod-reveal-all" class="spod-btn">Reveal all cards</button>
 <button type="button" id="spod-reset" class="spod-btn spod-btn-secondary">Shuffle and reset</button>
 </div>
-<p class="spod-hint">Click each card individually to reveal your spread, or uncover them all at once.</p>
+<p class="spod-instruct">Click each card individually to reveal your spread, or uncover them all at once.</p>
 <div id="spod-grid" class="spod-grid" aria-live="polite"></div>
 </div>
 <p>
@@ -239,7 +238,7 @@ grid.innerHTML = "";
 drawnCards.forEach(function (card, index) {
 const isRevealed = revealedState[index];
 const article = document.createElement("article");
-article.className = "spod-card " + (isRevealed ? "spod-card-revealed" : "spod-card-facedown");
+article.className = "spod-card " + (isRevealed ? "spod-card-revealed" : "spod-card-reverse");
 if (!isRevealed) {
 article.setAttribute("role", "button");
 article.setAttribute("tabindex", "0");
