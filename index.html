@@ -25,23 +25,6 @@ flex-wrap: wrap;
       margin-bottom: 0.75rem;
       margin-bottom: 1.25rem;
 }
-.spod-btn {
-padding: 0.75rem 1.5rem;
-font-family: "Times New Roman";
-font-size: 1rem;
-font-weight: 600;
-border-radius: 6px;
-border: 1px solid #000;
-background: #000;
-color: #fff;
-transition: opacity 0.2s ease;
-      margin-bottom: 1rem;
-}
-.spod-btn:hover { opacity: 0.85; }
-.spod-btn-secondary {
-background: transparent;
-color: #000;
-}
 .spod-grid {
 display: grid;
 grid-template-columns: repeat(3, 1fr);
@@ -103,16 +86,15 @@ display: inline-block;
 <body>
 <div id="spod-app" class="spod-wrap">
 <header class="spod-header">
+<a href="https://annadiplosis.github.io/scatteredpapers/">
 <img
 src="https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/logo_negre-1.png"
 alt="The Scattered Papers Oracle Deck"
 class="spod-logo"
 />
+</a>
 </header>
-<div class="spod-controls">
-<button type="button" id="spod-reveal-all" class="spod-btn">Reveal all cards</button>
-<button type="button" id="spod-reset" class="spod-btn spod-btn-secondary">Shuffle and reset</button>
-</div>
+
 <div id="spod-grid" class="spod-grid"></div>
 </div>
 <p>
@@ -126,7 +108,7 @@ DOWNLOAD YOUR OWN SCATTERED PAPERS DECK:
 </p>
 <footer style="margin: 2.5rem auto 1rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.15rem;">
 <span style="font-size: 1rem; line-height: 1; color: #000;">&copy;</span>
-<a href="https://linktr.ee/annadiplosis" target="_blank" rel="noopener noreferrer" aria-label="annadiplosis Linktree" style="display: inline-flex; align-items: center; transition: opacity 0.2s ease;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
+<a href="https://linktr.ee/annadiplosis" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; transition: opacity 0.2s ease;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
 <img
 src="https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/anna_neg.png"
 alt="annadiplosis"
@@ -185,8 +167,6 @@ const deck = [
 { title: "THE MAKER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/36-the-maker.png", description: "<em>Let’s turn things around.</em>\n\nArt\nIntellect\nMastery\nA change in perspective" }
 ];
 const grid = document.getElementById("spod-grid");
-const revealAllBtn = document.getElementById("spod-reveal-all");
-const resetBtn = document.getElementById("spod-reset");
 let drawnCards = new Array();
 let revealedState = new Array(false, false, false);
 function drawUniqueThree(cards) {
@@ -199,14 +179,6 @@ copy[j] = temp;
 }
 return copy.slice(0, 3);
 }
-function startNewSpread() {
-      drawnCards = drawUniqueThree(deck);
-      revealedState = new Array(false, false, false);
-      drawnCards.forEach(function (card) {
-        if (card.image) {
-          const preloadImg = new Image();
-          preloadImg.src = card.image;
-        }
       });
 
       renderBoard();
@@ -214,10 +186,6 @@ function startNewSpread() {
 function revealSingleCard(index) {
 if (revealedState[index]) return;
 revealedState[index] = true;
-renderBoard();
-}
-function revealAllCards() {
-revealedState = new Array(true, true, true);
 renderBoard();
 }
 function createFallbackBack() {
@@ -233,7 +201,6 @@ const isRevealed = revealedState[index];
 const article = document.createElement("article");
 article.className = "spod-card " + (isRevealed ? "spod-card-revealed" : "spod-card-reverse");
 if (!isRevealed) {
-article.setAttribute("role", "button");
 article.setAttribute("tabindex", "0");
 article.addEventListener("click", function () { revealSingleCard(index); });
 article.addEventListener("keydown", function (e) {
@@ -271,14 +238,6 @@ article.appendChild(desc);
 grid.appendChild(article);
 });
 
-revealAllBtn.disabled = revealedState.every(Boolean);
-revealAllBtn.style.opacity = revealAllBtn.disabled ? "0.45" : "1";
-}
-
-revealAllBtn.addEventListener("click", revealAllCards);
-resetBtn.addEventListener("click", startNewSpread);
-startNewSpread();
-})();
 </script>
 </body>
       
