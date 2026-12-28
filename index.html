@@ -11,10 +11,10 @@ body {
 margin: 0;
 padding: 1rem;
 font-family: "Times New Roman";
-color: #222;
+color: #000;
 }
 .spod-wrap {
-max-width: 960px;
+max-width: 1000px;
 margin: 0 auto;
 }
 .spod-controls {
@@ -31,8 +31,8 @@ font-family: "Times New Roman";
 font-size: 1rem;
 font-weight: 600;
 border-radius: 6px;
-border: 1px solid #222;
-background: #222;
+border: 1px solid #000;
+background: #000;
 color: #fff;
 transition: opacity 0.2s ease;
       margin-bottom: 1rem;
@@ -40,7 +40,7 @@ transition: opacity 0.2s ease;
 .spod-btn:hover { opacity: 0.85; }
 .spod-btn-secondary {
 background: transparent;
-color: #222;
+color: #000;
 }
 .spod-grid {
 display: grid;
@@ -72,19 +72,7 @@ display: block;
 object-fit: cover;
 }
 .spod-card-revealed .spod-img { margin-bottom: 1rem; }
-.spod-back-fallback {
-width: 100%;
-aspect-ratio: 9 / 16;
-border-radius: 5px;
-background: linear-gradient(135deg, #1c1c1c 0%, #333333 100%);
-border: 2px solid #222;
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-color: #fff;
-gap: 0.5rem;
-}
+
 .spod-title { margin: 0 0 0.5rem; font-size: 1rem; }
 .spod-desc { margin: 0; font-size: 1rem; line-height: 1.6; white-space: pre-line; }
 .spod-header {
@@ -119,13 +107,13 @@ class="spod-logo"
 <p style="text-align: center; font-style: italic; font-size: 1rem; line-height: 1.6; opacity: 0.8; max-width: 680px; margin: 3rem auto 0;">
       Please keep in mind that any card can mean whatever you feel it means in the context of your reading. The accompanying concepts and quotes are meant as suggestions; follow them if they’re useful and listen to your instincts if they aren’t.
 </p>
-<p style="text-align: center; font-weight: 600; font-size: 1rem; margin: 3rem auto 0; color: #222;">
+<p style="text-align: center; font-weight: 600; font-size: 1rem; margin: 3rem auto 0; color: #000;">
 DOWNLOAD YOUR OWN SCATTERED PAPERS DECK: 
-<a href="https://annadiplosis.gumroad.com/l/scatteredpapers" target="_blank" rel="noopener noreferrer" style="color: #222; text-decoration: underline;">Gumroad</a> / 
-<a href="https://ko-fi.com/s/0b6650395a" target="_blank" rel="noopener noreferrer" style="color: #222; text-decoration: underline;">Ko-fi</a>
+<a href="https://annadiplosis.gumroad.com/l/scatteredpapers" target="_blank" rel="noopener noreferrer" style="color: #000; text-decoration: underline;">Gumroad</a> / 
+<a href="https://ko-fi.com/s/0b6650395a" target="_blank" rel="noopener noreferrer" style="color: #000; text-decoration: underline;">Ko-fi</a>
 </p>
 <footer style="margin: 2.5rem auto 1rem; text-align: center; display: flex; align-items: center; justify-content: center; gap: 0.15rem;">
-<span style="font-size: 1rem; line-height: 1; color: #222;">&copy;</span>
+<span style="font-size: 1rem; line-height: 1; color: #000;">&copy;</span>
 <a href="https://linktr.ee/annadiplosis" target="_blank" rel="noopener noreferrer" aria-label="annadiplosis Linktree" style="display: inline-flex; align-items: center; transition: opacity 0.2s ease;" onmouseover="this.style.opacity='0.75'" onmouseout="this.style.opacity='1'">
 <img
 src="https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/anna_neg.png"
@@ -220,12 +208,6 @@ function revealAllCards() {
 revealedState = new Array(true, true, true);
 renderBoard();
 }
-function createFallbackBack() {
-const fallback = document.createElement("div");
-fallback.className = "spod-back-fallback";
-fallback.innerHTML = 'Click to reveal';
-return fallback;
-}
 function renderBoard() {
 grid.innerHTML = "";
 drawnCards.forEach(function (card, index) {
@@ -246,11 +228,8 @@ if (cardBackImage) {
 const backImg = document.createElement("img");
 backImg.className = "spod-img";
 backImg.src = cardBackImage;
-backImg.onerror = function () { backImg.replaceWith(createFallbackBack()); };
+backImg.onerror = function ()
 article.appendChild(backImg);
-} else {
-article.appendChild(createFallbackBack());
-}
 } else {
 if (card.image) {
 const img = document.createElement("img");
