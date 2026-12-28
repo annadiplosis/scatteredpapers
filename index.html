@@ -18,11 +18,12 @@ max-width: 1000px;
 margin: 0 auto;
 }
 .spod-controls {
-display: flex;
+display: none;
 justify-content: center;
 gap: 0.75rem;
 flex-wrap: wrap;
-margin-bottom: 1.25rem;
+      margin-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
 }
 .spod-btn {
 padding: 0.75rem 1.5rem;
@@ -34,7 +35,7 @@ border: 1px solid #000;
 background: #000;
 color: #fff;
 transition: opacity 0.2s ease;
-margin-bottom: 1rem;
+      margin-bottom: 1rem;
 }
 .spod-btn:hover { opacity: 0.85; }
 .spod-btn-secondary {
@@ -71,6 +72,19 @@ display: block;
 object-fit: cover;
 }
 .spod-card-revealed .spod-img { margin-bottom: 1rem; }
+.spod-back-fallback {
+width: 100%;
+aspect-ratio: 9 / 16;
+border-radius: 5px;
+background: linear-gradient(135deg, #1c1c1c 0%, #333333 100%);
+border: 2px solid #000;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+color: #fff;
+gap: 0.5rem;
+}
 .spod-title { margin: 0 0 0.5rem; font-size: 1rem; }
 .spod-desc { margin: 0; font-size: 1rem; line-height: 1.6; white-space: pre-line; }
 .spod-header {
@@ -103,6 +117,7 @@ class="spod-logo"
 </div>
 <div id="spod-grid" class="spod-grid"></div>
 </div>
+<p>
 <p style="text-align: center; font-style: italic; font-size: 1rem; line-height: 1.6; opacity: 0.8; max-width: 680px; margin: 3rem auto 0;">
       Please keep in mind that any card can mean whatever you feel it means in the context of your reading. The accompanying concepts and quotes are meant as suggestions; follow them if they’re useful and listen to your instincts if they aren’t.
 </p>
@@ -125,7 +140,7 @@ style="height: 60px; width: auto; display: block;"
 <script>
 (function () {
 
-const cardbackimg = "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/00-revers.png";
+const cardBackImage = "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/00-revers.png";
 
 const positions = [
 "Card 1",
@@ -172,11 +187,11 @@ const deck = [
 { title: "THE MAKER", image: "https://scatteredpapersoracledeck.wordpress.com/wp-content/uploads/2026/12/36-the-maker.png", description: "<em>Let’s turn things around.</em>\n\nArt\nIntellect\nMastery\nA change in perspective" }
 ];
 const grid = document.getElementById("spod-grid");
-const revealallbtn = document.getElementById("spod-reveal-all");
-const resetbtn = document.getElementById("spod-reset");
-let drawncards = new Array();
-let revealedstate = new Array(false, false, false);
-function drawuniquethree(cards) {
+const revealAllBtn = document.getElementById("spod-reveal-all");
+const resetBtn = document.getElementById("spod-reset");
+let drawnCards = new Array();
+let revealedState = new Array(false, false, false);
+function drawUniqueThree(cards) {
 const copy = cards.slice();
 for (let i = copy.length - 1; i > 0; i--) {
 const j = Math.floor(Math.random() * (i + 1));
@@ -186,76 +201,85 @@ copy[j] = temp;
 }
 return copy.slice(0, 3);
 }
-function startnew() {
-      drawncards = drawuniquethree(deck);
-      revealedstate = new Array(false, false, false);
-      drawncards.forEach(function (card) {
+function startNew() {
+      drawnCards = drawUniqueThree(deck);
+      revealedState = new Array(false, false, false);
+      drawnCards.forEach(function (card) {
         if (card.image) {
           const preloadImg = new Image();
           preloadImg.src = card.image;
         }
       });
 
-      renderboard();
+      renderBoard();
     }
-function revealone(index) {
-if (revealedstate[index]) return;
-revealedstate[index] = true;
-renderboard();
+function revealOne(index) {
+if (revealedState[index]) return;
+revealedState[index] = true;
+renderBoard();
 }
-function revealspread() {
-revealedstate = new Array(true, true, true);
-renderboard();
+function revealSpread() {
+revealedState = new Array(true, true, true);
+renderBoard();
 }
-function renderboard() {
+function createFallbackBack() {
+const fallback = document.createElement("div");
+fallback.className = "spod-back-fallback";
+fallback.innerHTML = 'Click to reveal';
+return fallback;
+}
+function renderBoard() {
 grid.innerHTML = "";
-drawncards.forEach(function (card, index) {
-const isrevealed = revealedstate[index];
-const article = document.createelement("article");
-article.classname = "spod-card " + (isrevealed ? "spod-card-revealed" : "spod-card-reverse");
-if (!isrevealed) {
-article.setattribute("role", "button");
-article.setattribute("tabindex", "0");
-article.addeventlistener("click", function () { revealone(index); });
-article.addeventlistener("keydown", function (e) {
+drawnCards.forEach(function (card, index) {
+const isRevealed = revealedState[index];
+const article = document.createElement("article");
+article.className = "spod-card " + (isRevealed ? "spod-card-revealed" : "spod-card-reverse");
+if (!isRevealed) {
+article.setAttribute("role", "button");
+article.setAttribute("tabindex", "0");
+article.addEventListener("click", function () { revealOne(index); });
+article.addEventListener("keydown", function (e) {
 if (e.key === "Enter" || e.key === " ") {
-e.preventdefault();
-revealone(index);
+e.preventDefault();
+revealOne(index);
 }
 });
-if (cardbackimg) {
-const backimg = document.createelement("img");
-backimg.classname = "spod-img";
-backimg.src = cardbackimg;
-article.appendchild(backimg);
+if (cardBackImage) {
+const backImg = document.createElement("img");
+backImg.className = "spod-img";
+backImg.src = cardBackImage;
+backImg.onerror = function () { backImg.replaceWith(createFallbackBack()); };
+article.appendChild(backImg);
+} else {
+article.appendChild(createFallbackBack());
 }
 } else {
 if (card.image) {
-const img = document.createelement("img");
-img.classname = "spod-img";
+const img = document.createElement("img");
+img.className = "spod-img";
 img.src = card.image;
 img.alt = card.title;
-article.appendchild(img);
+article.appendChild(img);
 }
-const title = document.createelement("h3");
-title.classname = "spod-title";
+const title = document.createElement("h3");
+title.className = "spod-title";
 title.textContent = card.title;
-article.appendchild(title);
-const desc = document.createelement("p");
-desc.classname = "spod-desc";
+article.appendChild(title);
+const desc = document.createElement("p");
+desc.className = "spod-desc";
 desc.innerHTML = card.description;
-article.appendchild(desc);
+article.appendChild(desc);
 }
-grid.appendchild(article);
+grid.appendChild(article);
 });
 
-revealallbtn.disabled = revealedstate.every(Boolean);
-revealallbtn.style.opacity = revealallbtn.disabled ? "0.45" : "1";
+revealAllBtn.disabled = revealedState.every(Boolean);
+revealAllBtn.style.opacity = revealAllBtn.disabled ? "0.45" : "1";
 }
 
-revealallbtn.addeventlistener("click", revealspread);
-resetbtn.addeventlistener("click", startnew);
-startnew();
+revealAllBtn.addEventListener("click", revealSpread);
+resetBtn.addEventListener("click", startNew);
+startNew();
 })();
 </script>
 </body>
