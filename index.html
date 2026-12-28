@@ -201,7 +201,7 @@ copy[j] = temp;
 }
 return copy.slice(0, 3);
 }
-function startNewSpread() {
+function startNew() {
       drawnCards = drawUniqueThree(deck);
       revealedState = new Array(false, false, false);
       drawnCards.forEach(function (card) {
@@ -213,12 +213,12 @@ function startNewSpread() {
 
       renderBoard();
     }
-function revealSingleCard(index) {
+function revealOne(index) {
 if (revealedState[index]) return;
 revealedState[index] = true;
 renderBoard();
 }
-function revealAllCards() {
+function revealSpread() {
 revealedState = new Array(true, true, true);
 renderBoard();
 }
@@ -237,11 +237,11 @@ article.className = "spod-card " + (isRevealed ? "spod-card-revealed" : "spod-ca
 if (!isRevealed) {
 article.setAttribute("role", "button");
 article.setAttribute("tabindex", "0");
-article.addEventListener("click", function () { revealSingleCard(index); });
+article.addEventListener("click", function () { revealOne(index); });
 article.addEventListener("keydown", function (e) {
 if (e.key === "Enter" || e.key === " ") {
 e.preventDefault();
-revealSingleCard(index);
+revealOne(index);
 }
 });
 if (cardBackImage) {
@@ -277,9 +277,9 @@ revealAllBtn.disabled = revealedState.every(Boolean);
 revealAllBtn.style.opacity = revealAllBtn.disabled ? "0.45" : "1";
 }
 
-revealAllBtn.addEventListener("click", revealAllCards);
-resetBtn.addEventListener("click", startNewSpread);
-startNewSpread();
+revealAllBtn.addEventListener("click", revealSpread);
+resetBtn.addEventListener("click", startNew);
+startNew();
 })();
 </script>
 </body>
